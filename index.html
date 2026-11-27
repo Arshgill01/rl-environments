@@ -273,6 +273,112 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
   section{padding-top:72px}
   table.runs .hide-sm{display:none}
 }
+
+/* print / pdf */
+@page{size:A4;margin:11mm 13mm}
+@media print{
+  :root,:root[data-theme="dark"]{
+    --paper:#ffffff; --paper-2:#f0ece1; --card:#faf7f0;
+    --ink:#17150f; --ink-2:#3d3a32; --ink-3:#6b655a; --rule:#d6cfbe; --rule-2:#c4bba6;
+    --dead:#8f8a7e; --dead-2:#c9c3b5;
+    --hold:#d9410b; --hold-soft:#fde7dc; --hold-ink:#a82e00;
+    --ok:#1a6b42; color-scheme:light;
+  }
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  body{background:#fff;font-size:10.5pt;line-height:1.42}
+  body::before,.top nav,.theme-btn,.gy-tools,.tip{display:none !important}
+  .top{position:static;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--ink)}
+  .top .wrap{height:auto;padding:6px 0}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:18px 0 10px}
+  .kicker{margin-bottom:12px;font-size:9pt}
+  h1{font-size:31pt;line-height:1.05;max-width:none}
+  .lede{font-size:11pt;margin-top:12px;max-width:none}
+  .stats{margin-top:18px}
+  .stat{padding:10px 12px 12px 0}
+  .stat+.stat{padding-left:12px}
+  .stat .v{font-size:24pt}
+  .stat .l{font-size:8.8pt;margin-top:5px}
+  .figure{margin-top:18px;padding:14px 14px 10px;break-inside:avoid}
+  .swarm-scroll{overflow:visible}
+  #swarm{min-width:0;width:100%}
+  #swarm .d{opacity:1 !important;transition:none !important}
+  section{padding-top:0 !important}
+  #deskline,#tscheck,#graveyard,#method,#agents,#also{break-before:page;page-break-before:always}
+  .sec-head{grid-template-columns:132px 1fr;gap:16px;margin-bottom:14px;break-after:avoid}
+  .sec-no{font-size:8.5pt;padding-top:5px;max-width:none}
+  h2{font-size:21pt}
+  .sec-sub{font-size:10.2pt;margin-top:5px}
+  .body-grid{grid-template-columns:1fr;gap:10px}
+  .body-grid>.side{display:none}
+  .case{padding-top:12px}
+  .case-grid,.method{grid-template-columns:1fr 1fr;gap:18px}
+  .case p{font-size:9.8pt;margin-bottom:9px}
+  .tags{gap:4px;margin-bottom:10px}
+  .spec{margin-top:10px}
+  .spec div{grid-template-columns:88px 1fr;gap:8px;padding:5px 0;font-size:8.8pt}
+  .spec dt{font-size:7.8pt}
+  .bars-cap{font-size:8pt;padding-bottom:5px;margin-bottom:4px}
+  .bar-group{font-size:7.8pt;padding:9px 0 3px}
+  .bar{padding:4.5px 0;font-size:8.8pt;grid-template-columns:minmax(0,1.35fr) minmax(0,1.25fr) 78px;gap:8px}
+  .bar .m small{font-size:7.5pt}
+  .bar .s{font-size:8.5pt}
+  .bar .t i{width:var(--w) !important;transition:none !important}
+  .bars-foot{font-size:8.2pt;margin-top:8px}
+  .callout{margin-top:10px;padding:9px 11px;font-size:8.8pt;break-inside:avoid}
+  table.runs{font-size:9pt}
+  table.runs th{font-size:7.8pt;padding-bottom:5px}
+  table.runs td{padding:5px 6px 5px 0}
+  table.runs td.num{white-space:nowrap}
+  .pills{margin-top:12px;break-inside:avoid}
+  .pill{padding:9px 10px}
+  .pill .v{font-size:19pt}
+  .pill .l{font-size:8pt;margin-top:4px}
+  .gy{grid-template-columns:repeat(4,1fr);gap:5px}
+  .stone{min-height:0;padding:6.5px 8px 6px;break-inside:avoid}
+  .stone .n{font-size:7pt}
+  .stone .nm{font-size:10.5pt;margin:1px 0 2px}
+  .stone .lv{font-size:7.8pt;line-height:1.25}
+  .stone .sc{margin-top:5px;padding-top:4px}
+  .stone .sc b{font-size:10pt}
+  .stone .sc span{font-size:7pt}
+  .lessons{margin-top:14px;grid-template-columns:repeat(3,1fr)}
+  .lesson{padding:10px 10px 10px 0 !important;border-left:0 !important;break-inside:avoid}
+  .lesson:not(:nth-child(3n+1)){padding-left:10px !important;border-left:1px solid var(--rule) !important}
+  .lesson .k{font-size:7.8pt}
+  .lesson h4{font-size:11.5pt;margin:3px 0 4px}
+  .lesson p{font-size:8.4pt;line-height:1.35}
+  .subhead{font-size:8pt;padding-bottom:5px}
+  .gate li{padding:6.5px 0;font-size:9pt;grid-template-columns:26px 1fr;gap:6px;break-inside:avoid}
+  .catch{padding:6.5px 0;gap:2px 10px;break-inside:avoid}
+  .catch .w{font-size:8.8pt;line-height:1.36}
+  .catch .delta{font-size:8.5pt}
+  .rules{margin-top:14px}
+  .rules p{padding:6px 0;font-size:8.8pt;break-inside:avoid}
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:12px;break-inside:avoid}
+  .card h3{font-size:14pt}
+  .card p{font-size:9.3pt;margin-bottom:8px}
+  .card .meta{padding-top:6px;font-size:8.2pt}
+  .pipe{font-size:8pt;gap:4px;margin:4px 0 8px}
+  .pipe span{padding:2px 5px}
+  .also{grid-template-columns:repeat(3,1fr)}
+  .also>div{padding:10px 10px 10px 0 !important;border-left:0 !important;break-inside:avoid}
+  .also>div:not(:nth-child(3n+1)){padding-left:10px !important;border-left:1px solid var(--rule) !important}
+  .also h4{font-size:11.5pt}
+  .also p{font-size:8.8pt}
+  .also .k{font-size:7.8pt;margin-top:5px}
+  .honors{margin-top:14px;gap:5px;break-inside:avoid}
+  .tag{font-size:7.8pt;padding:2px 6px}
+  footer{margin-top:26px;padding:18px 0 0;break-inside:avoid}
+  .foot{grid-template-columns:1.3fr 1fr;gap:20px}
+  .foot h2{font-size:19pt}
+  .foot ul{font-size:9.2pt}
+  .foot li{padding:5px 0}
+  .fine{font-size:8.2pt;margin-top:12px}
+  .rv{opacity:1 !important;transform:none !important;transition:none !important}
+  a{text-decoration-color:var(--rule-2)}
+}
 </style>
 </head>
 <body>
@@ -299,7 +405,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
 
   <!-- HERO -->
   <div class="hero">
-    <div class="kicker rv" style="--i:0"><span>RL environments for coding agents</span><span>Arshdeep Singh · B.Tech CSE, Chandigarh University</span></div>
+    <div class="kicker rv" style="--i:0"><span>RL environments for coding agents</span><span>Arshdeep Singh · B.Tech CSE, Chandigarh University (2024–2028)</span></div>
     <h1 class="rv" style="--i:1">Frontier agents solved <em>39 of my tasks.</em> I kept the evidence and built two they can't.</h1>
     <p class="lede rv" style="--i:2">
       Over the past two months I've been building RL environments for coding agents and measuring each one against
@@ -320,7 +426,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
         <h2 class="fig-title">Every task I measured, scored by <em>the same agent</em></h2>
         <div class="legend"><span><i style="background:var(--dead)"></i>solved, retired</span><span><i style="background:var(--hold)"></i>holds</span></div>
       </div>
-      <div class="swarm-scroll"><svg id="swarm" viewBox="0 0 1100 300" role="img" aria-label="Strip chart: 39 retired tasks cluster between 77 and 100 percent for GPT-6.1 Sol at medium effort; Deskline 3 sits at 57 and tscheck2 at 39."></svg>
+      <div class="swarm-scroll"><svg id="swarm" viewBox="0 0 1100 300" role="img" aria-label="Strip chart: 39 retired tasks cluster between 77 and 100 percent for GPT-6.1 Sol at medium effort; Deskline 3 sits at 57 and tscheck2 at 39."></svg></div>
       <div class="tip" id="tip"></div>
       <p class="fig-note">GPT&#8209;6.1 Sol at medium effort, one fresh generation per task unless noted; best run shown for the two that hold. Each task uses its own metric
         (criteria met, conformance cases passed or Youden's J), so read the x-axis as "share of the task solved", not as one shared scale. Hover a dot to see the task.</p>
@@ -330,7 +436,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
   <!-- DESKLINE 3 -->
   <section id="deskline">
     <div class="sec-head">
-      <div class="sec-no rv"><b>01 / Hold</b>Submitted to HackerRank<br>RL Gym program</div>
+      <div class="sec-no rv"><b>01 / Hold</b>HackerRank Technical Contributor<br>SWE RL Gym (Brownfield)</div>
       <div class="rv">
         <h2>Deskline 3: <em>mail-client access</em> on a ten-service helpdesk</h2>
         <p class="sec-sub">A brownfield task: add IMAP and message submission to an existing multi-tenant helpdesk, so support agents
@@ -545,23 +651,24 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
           <p>A coding-agent harness that grows itself. A 4B local model runs the loop. A frontier teacher sees failures as function-level execution graphs and
             writes new control flow as code. Each change must repair the failures it was shown, must not regress a separate gate set, and must earn a
             permission manifest. Every line it adds runs in a kernel sandbox.</p>
-          <div class="meta"><span>3rd · Hacktoberfest Hack Day</span><a href="https://github.com/Arshgill01/manifest">github ↗</a></div>
+          <div class="meta"><span>3rd · Hacktoberfest Hack Day Chandigarh</span><span>★2</span><a href="https://github.com/Arshgill01/manifest">github ↗</a></div>
         </div>
         <div class="card rv">
           <h3>Warrant</h3>
           <p>Delegated authorization for multi-agent systems: bounded, inspectable, revocable child warrants, so a sub-agent can never hold more authority than the agent that spawned it.</p>
-          <div class="meta"><span>TypeScript</span><a href="https://github.com/Arshgill01/Warrant">github ↗</a></div>
+          <div class="meta"><span>TypeScript · ★1</span><a href="https://warrant-sable.vercel.app">live ↗</a><a href="https://github.com/Arshgill01/Warrant">github ↗</a></div>
         </div>
         <div class="card rv">
-          <h3>HackerRank Orchestrate</h3>
-          <p>Ranked in three consecutive monthly rounds: <b class="num">8th of 3,062</b> (Sep), <b class="num">11th of 4,090</b> (Oct) and <b class="num">16th of 1,983</b> (Aug).</p>
-          <div class="meta"><span>2026</span></div>
+          <h3>HackerRank · RL Gym &amp; Orchestrate</h3>
+          <p>Technical Contributor (Contract, Nov 2026–Present): shortlisted &amp; onboarded for the brownfield SWE RL Gym track, and selected (1 of 20) for AI coding-session evaluation and C++ assessment testing. Also Top 0.5% in three consecutive Orchestrate rounds: <b class="num">8th of 3,062</b> (Sep), <b class="num">11th of 4,090</b> (Oct) and <b class="num">16th of 1,983</b> (Aug).</p>
+          <div class="meta"><span>Contract · Nov 2026–Present</span><span>3× Top 0.5%</span></div>
         </div>
         <div class="card rv">
-          <h3>Open source, agent tooling</h3>
-          <p>CALL-E integrations <b>#129</b> (merged): fixed nested-result parsing and marked returned content as untrusted input to the agent.
-            DataHub MCP server <b>#195</b> lineage pagination and <b>#196</b> deployment-gate diagnostics.</p>
-          <div class="meta"><a href="https://github.com/Arshgill01">github.com/Arshgill01 ↗</a></div>
+          <h3>Open source · 41 merged external PRs</h3>
+          <p><b>cachix/devenv</b> (17 PRs, Rust/Nix): process-manager reuse, task lifecycle streaming, shell-env PATH &amp; alternate-screen input.
+            <b>omnigent-ai/omnigent</b> (8 PRs, Rust/Python): sub-agent cancellation routing, provider overrides &amp; harness-bench integrity.
+            Plus <b>CALLE-AI</b> (6), <b>google-labs-code/design.md</b> (2), <b>claude-devtools</b> (2) and <b>DataHub MCP</b> (1).</p>
+          <div class="meta"><span>41 merged external PRs</span><a href="https://github.com/pulls?q=is%3Apr+author%3AArshgill01+is%3Amerged+-user%3AArshgill01">all merged PRs ↗</a></div>
         </div>
       </div>
     </div>
@@ -577,20 +684,22 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
       <div class="side"></div>
       <div>
         <div class="also rv">
-          <div><h4>Multimodal AI Triage</h4><p>Five-class ESI prediction from vitals, ClinicalBERT text and ResNet-50 imagery. Late fusion, SHAP, RAG, Rust/Axum serving.</p><div class="k">PyTorch · LightGBM · Rust · ★12</div></div>
-          <div><h4>CUIMS Clear</h4><p>University portal extension: 255 installs in one month, a peak of 206 weekly users, and on-device CAPTCHA recognition with regression tests.</p><div class="k">WebExtensions · Chrome + Firefox</div></div>
-          <div><h4>ClipboardItem</h4><p>Native macOS clipboard history with local OCR, AES-GCM encryption and a Keychain-stored key. Shipped through a Homebrew cask.</p><div class="k">Swift · SwiftUI · AppKit</div></div>
-          <div><h4>GridQ</h4><p>Offline campus microgrid optimizer: quantile GBM forecasting plus HiGHS LP/MPC, running on an Arduino UNO Q.</p><div class="k">Python · optimization · embedded</div></div>
-          <div><h4>whyvec</h4><p>A causal debugger for Rust compiler decisions. It runs controlled counterfactuals to explain LLVM optimizations and failures.</p><div class="k">Rust · LLVM</div></div>
-          <div><h4>WebMCP entries</h4><p>PAWL, Access Grant Room and OpenAPI Diff Room: agent workbenches where an agent proposes and only a human can commit.</p><div class="k">TypeScript · agent UX</div></div>
+          <div><h4><a href="https://github.com/Arshgill01/Multimodal-AI-Triage-Assistant">Multimodal AI Triage ↗</a></h4><p>Five-class ESI prediction (90% acc, 100% ESI-1 recall across 1,197 cases) fusing vitals, ClinicalBERT and ResNet-50 with SHAP, ChromaDB RAG and a Rust/Axum server.</p><div class="k">PyTorch · LightGBM · Rust · ★12 / ⑂18</div></div>
+          <div><h4><a href="https://github.com/Arshgill01/cuims-clear">CUIMS Clear ↗</a></h4><p>University portal extension: 290 weekly active users (+285% growth), 5.0★ across 18 ratings, and 100% on-device CAPTCHA recognition with zero external OCR calls.</p><div class="k">WebExtensions · ★3 · <a href="https://chromewebstore.google.com/detail/amlobigbjldbogimakmfndkdaekcdbkf">Chrome Store ↗</a></div></div>
+          <div><h4><a href="https://github.com/Arshgill01/ClipboardItem">ClipboardItem ↗</a></h4><p>Keyboard-first macOS clipboard history with on-device Apple Vision OCR, AES-GCM encryption keyed via macOS Keychain and background indexing. Shipped via Homebrew cask.</p><div class="k">Swift · SwiftUI · AppKit · CryptoKit</div></div>
+          <div><h4><a href="https://github.com/Arshgill01/GridQ">GridQ ↗</a></h4><p>Offline campus microgrid energy optimizer protecting a clinic load: quantile GBM forecasting plus HiGHS LP/MPC every 15 minutes on an Arduino UNO Q.</p><div class="k">Python · HiGHS LP/MPC · 22 tests · ★3</div></div>
+          <div><h4><a href="https://github.com/Arshgill01/whyvec">whyvec ↗</a></h4><p>Causal debugger for Rust compiler decisions. Executes controlled counterfactuals over LLVM alias and trip-count assumptions to prove why an optimization succeeded or failed.</p><div class="k">Rust · LLVM · counterfactuals</div></div>
+          <div><h4><a href="https://github.com/Arshgill01/santas-speedy-shopper">Santa's Speedy Shopper ↗</a></h4><p>Reproducible Kimi K3.1 Pro on Cerebras + OpenClaw speed benchmarks (1,371–1,704 mean TPS across 5 setups) with live catalog search, zero preset URLs and disclosed timing.</p><div class="k">OpenClaw · Cerebras · ★2</div></div>
         </div>
         <div class="honors rv">
           <span class="tag h">1st · Hack-O-Octo 4.0 (GDG CU)</span>
+          <span class="tag h">Top 0.5% · HackerRank Orchestrate (3×)</span>
           <span class="tag">3rd · Hacktoberfest Hack Day Chandigarh</span>
           <span class="tag">Feedback Prize · Splunk Agentic Ops</span>
           <span class="tag">Feedback Prize · Auth0 for AI Agents</span>
           <span class="tag">Feedback Prize · Reddit Games with a Hook</span>
           <span class="tag">Top 50 · Octopus Hackathon S1</span>
+          <span class="tag">Top 5 · Think Fusion (40+ teams)</span>
         </div>
       </div>
     </div>
@@ -610,6 +719,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
         <li><span>email</span><a href="mailto:arshgill6120@gmail.com">arshgill6120@gmail.com</a></li>
         <li><span>github</span><a href="https://github.com/Arshgill01">Arshgill01</a></li>
         <li><span>portfolio</span><a href="https://arshgill01.github.io/">arshgill01.github.io</a></li>
+        <li><span>x / twitter</span><a href="https://x.com/clasher11102">@clasher11102</a></li>
         <li><span>based in</span>Mohali, India</li>
       </ul>
     </div>
@@ -750,7 +860,7 @@ const HOLDS = [
   rows.forEach(r=>{
     if(r[0]==="g"){const g=document.createElement('div');g.className='bar-group';g.textContent=r[1];box.appendChild(g);return}
     const d=document.createElement('div');d.className='bar';
-    d.innerHTML=`<div class="m">${r[0]}<small>${r[1]}</small></div><div class="t"><i class="${r[4]?'':'g'}" data-w="${r[2]}"></i></div><div class="s">${r[3]}</div>`;
+    d.innerHTML=`<div class="m">${r[0]}<small>${r[1]}</small></div><div class="t"><i class="${r[4]?'':'g'}" data-w="${r[2]}" style="--w:${r[2]}%"></i></div><div class="s">${r[3]}</div>`;
     box.appendChild(d);
   });
 })();
