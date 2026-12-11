@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arshdeep Singh · RL Environments</title>
-<meta name="description" content="Arshdeep Singh builds RL environments for coding agents: brownfield tasks, verifiers, fairness audits, and a ledger of 40+ task designs tested against frontier models.">
+<meta name="description" content="Arshdeep Singh builds RL environments for coding agents: brownfield tasks, verifiers, fairness audits, and a 28-domain ledger of ~50 task designs tested against frontier models.">
 <meta property="og:title" content="Arshdeep Singh · RL Environments">
-<meta property="og:description" content="40+ coding-agent environments built and measured against frontier models. Two hold. Here is the evidence.">
+<meta property="og:description" content="50+ coding-agent environments built and measured across 28 domains. Two live Claude Opus 5.5 (high) holds under 31%. Here is the evidence.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317150f'/%3E%3Ccircle cx='10' cy='20' r='3' fill='%23a39e92'/%3E%3Ccircle cx='17' cy='12' r='3' fill='%23a39e92'/%3E%3Ccircle cx='24' cy='22' r='4' fill='%23ff5a1f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -304,7 +304,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
   #swarm{min-width:0;width:100%}
   #swarm .d{opacity:1 !important;transition:none !important}
   section{padding-top:0 !important}
-  #deskline,#tscheck,#graveyard,#method,#agents,#also{break-before:page;page-break-before:always}
+  #flagships,#deskline,#tscheck,#graveyard,#method,#agents,#also{break-before:page;page-break-before:always}
   .sec-head{grid-template-columns:132px 1fr;gap:16px;margin-bottom:14px;break-after:avoid}
   .sec-no{font-size:8.5pt;padding-top:5px;max-width:none}
   h2{font-size:21pt}
@@ -387,8 +387,9 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
   <div class="wrap">
     <a class="brand" href="#top">arshdeep<b>/</b>rl-environments</a>
     <nav aria-label="Sections">
+      <a href="#flagships">Flagships</a>
       <a href="#deskline">Deskline 3</a>
-      <a href="#tscheck">tscheck</a>
+      <a href="#tscheck">tscheck2</a>
       <a href="#graveyard">Graveyard</a>
       <a href="#method">Method</a>
       <a href="#agents">Agents</a>
@@ -406,37 +407,82 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
   <!-- HERO -->
   <div class="hero">
     <div class="kicker rv" style="--i:0"><span>RL environments for coding agents</span><span>Arshdeep Singh · B.Tech CSE, Chandigarh University (2024–2028)</span></div>
-    <h1 class="rv" style="--i:1">Frontier agents solved <em>39 of my tasks.</em> I kept the evidence and built two they can't.</h1>
+    <h1 class="rv" style="--i:1">Frontier agents solved <em>46 of my tasks.</em> I kept the evidence and built suites they can't.</h1>
     <p class="lede rv" style="--i:2">
       Over the past two months I've been building RL environments for coding agents and measuring each one against
-      GPT&#8209;6.1/6.2 Sol, Gemini 4 Carbon, Opus 5.5 and others. Every task ships with a reference that scores 100, a starter that scores 0,
+      GPT&#8209;6.1/6.2 Sol, GPT&#8209;6.2 Astra, Gemini 4 Carbon and Claude Opus 5.5. Every task ships with a reference that scores 100, a starter that scores 0,
       a mutant suite and a fairness audit. Most tasks died within minutes of a fresh run. <strong>I recorded why each one died, and that is
-      how I found what actually holds.</strong>
+      how I found what still holds at high effort.</strong>
     </p>
 
     <div class="stats rv" style="--i:3">
-      <div class="stat"><div class="v num" data-count="42">42</div><div class="l">task designs built, validated, then solved by a frontier agent and retired</div></div>
-      <div class="stat"><div class="v h">2</div><div class="l">environments that hold frontier models at medium effort, after fairness audits</div></div>
-      <div class="stat"><div class="v">38–44<span style="font-size:.5em">%</span></div><div class="l">best scores of Sol 6.1, Carbon and Sol 6.2 on <a href="#tscheck">tscheck2</a>, across 8 complete runs</div></div>
+      <div class="stat"><div class="v num" data-count="49">49</div><div class="l">task designs built, validated, then solved by a frontier agent and retired across 28 domains</div></div>
+      <div class="stat"><div class="v h">24–31<span style="font-size:.5em">%</span></div><div class="l">live Claude Opus 5.5 (high) scores on <a href="#flagships">tsgate</a> (24.4%) and <a href="#flagships">typegate3</a> (30.9%)</div></div>
       <div class="stat"><div class="v">122<span style="color:var(--ink-3)">/</span>122</div><div class="l">mutants caught by the Deskline 3 verifier, with at least one targeted mutant per criterion</div></div>
+      <div class="stat"><div class="v">0.000</div><div class="l">run-to-run grader diff on every flagship suite (oracle ×2 = 100%, starter = 0%, 6–7 mutants)</div></div>
     </div>
 
     <figure class="figure rv" style="--i:4" id="swarmFig">
       <div class="fig-head">
-        <h2 class="fig-title">Every task I measured, scored by <em>the same agent</em></h2>
+        <h2 class="fig-title">Every task I measured across <em>28 domains</em></h2>
         <div class="legend"><span><i style="background:var(--dead)"></i>solved, retired</span><span><i style="background:var(--hold)"></i>holds</span></div>
       </div>
-      <div class="swarm-scroll"><svg id="swarm" viewBox="0 0 1100 300" role="img" aria-label="Strip chart: 39 retired tasks cluster between 77 and 100 percent for GPT-6.1 Sol at medium effort; Deskline 3 sits at 57 and tscheck2 at 39."></svg></div>
+      <div class="swarm-scroll"><svg id="swarm" viewBox="0 0 1100 300" role="img" aria-label="Strip chart: 46 retired tasks cluster between 77 and 100 percent for GPT-6.1 and 6.2 Sol at medium effort; tsgate holds Claude Opus 5.5 high at 24.4, typegate3 at 30.9, rustgate2 sits at 36.7 on Sol 6.2 medium retro, and Deskline 3 sits at 56.9 on Sol 6.1 medium."></svg></div>
       <div class="tip" id="tip"></div>
-      <p class="fig-note">GPT&#8209;6.1 Sol at medium effort, one fresh generation per task unless noted; best run shown for the two that hold. Each task uses its own metric
-        (criteria met, conformance cases passed or Youden's J), so read the x-axis as "share of the task solved", not as one shared scale. Hover a dot to see the task.</p>
+      <p class="fig-note">Retired tasks plot one fresh GPT&#8209;6.1 or 6.2 Sol medium generation each. For the holds: <span class="mono">tsgate</span> (24.4%) and <span class="mono">typegate3</span> (30.9%) plot live Claude Opus 5.5 <em>high</em> runs; <span class="mono">rustgate2</span> (36.7%) plots Sol 6.2 medium retro; <span class="mono">Deskline 3</span> (56.9%) plots Sol 6.1 medium. Hover any dot for model and metric.</p>
     </figure>
   </div>
+
+  <!-- FLAGSHIPS (LOOP 8) -->
+  <section id="flagships">
+    <div class="sec-head">
+      <div class="sec-no rv"><b>01 / High-Effort Holds</b>Loop 8 · Nov 29, 2026<br>Claude Opus 5.5 (high)</div>
+      <div class="rv">
+        <h2>Static-verification CI web apps that hold <em>Opus 5.5 high under 31%</em></h2>
+        <p class="sec-sub">When <a href="#tscheck">tscheck2</a> ran at high effort, Claude Opus 5.5 climbed to 62.6% (while GPT&#8209;6.2 Astra held at 40.1%). Hardening the family into brownfield CI web apps with strict file-level conformance and zero Youden's J brought Opus 5.5 high back to 24–31%.</p>
+      </div>
+    </div>
+
+    <div class="body-grid">
+      <div class="side"></div>
+      <div class="case">
+        <div class="case-grid">
+          <div class="rv">
+            <div class="tags"><span class="tag h">live Opus 5.5 high: 24.4–30.9%</span><span class="tag">Python 3.12 · TypeScript 5.8 · Rust · Go 1.23</span><span class="tag">zero Youden's J</span><span class="tag">3 zero-point brownfield + AST tamper gates</span></div>
+            <p>Each task drops the agent into an existing CI web service and asks it to implement a full static-analysis gate against an official compiler conformance suite—with no compiler binary, no external parser packages, and zero-point regression + AST tamper gates.</p>
+            <p><strong>Scoring without Youden's J:</strong> <span class="mono">error_file_strict_pass × clean_file_strict_pass</span>. Rejecting everything scores 0; accepting everything scores 0; flagging the wrong line on a bad file fails that file. Every flagship suite grades bit-exact deterministically (<span class="mono">diff = 0.000000000</span>) with starter 0%, oracle ×2 100%, and 6–7 single-bug mutants caught.</p>
+            <p><strong>The 28-domain falsification law:</strong> In the same wave, cheap <span class="mono">GPT&#8209;6.2 Sol medium</span> falsifiers crushed a PostgreSQL 16 static SQL analyzer (98.1% in 12m), TC39 <span class="mono">test262</span> ES2022 JS interpreter (99.2% in 20m), W3C CSS Grid Level 1/2 (86.1% in 11m), SMT&#8209;LIB2 across 10 QF logics vs <span class="mono">cvc5 ∩ z3</span> (86.0% in 9m), and SQLite 3.40 execution (79.0% in 20m). Only full-scale static type and memory-safety verifiers with 100+ interacting non-local soundness rules held up.</p>
+
+            <dl class="spec">
+              <div><dt>typegate3</dt><dd>Python 3.12 multi-file + <span class="mono">.pyi</span> stubs (137 <span class="mono">pyright ∩ pyrefly</span> tests: 121 err + 16 clean; real <span class="mono">mypy</span> = 48.45%). Opus 5.5 high passed 4/6 multi-file and 13/16 clean tests (100% fair), 7/7 mutants caught.</dd></div>
+              <div><dt>tsgate</dt><dd>TypeScript 5.8 type-system &amp; control-flow CI web app (253 <span class="mono">tsc 5.3 ∩ 5.8</span> tests: 144 err + 109 clean across 17 buckets). 6/6 mutants caught, crash-proof server supervision.</dd></div>
+              <div><dt>rustgate2</dt><dd>Rust ownership, move semantics, NLL &amp; lifetimes (283 <span class="mono">rust-lang/rust</span> <span class="mono">tests/ui/{borrowck,nll,lifetimes}</span> across 21 error codes: 193 err + 90 clean). Hard lifetime codes (<span class="mono">E0106/E0261/E0309/E0311/E0521/E0597</span>) at 0–17% on Sol 6.2 med.</dd></div>
+              <div><dt>gogate2</dt><dd>Go 1.23 type checker &amp; generic type inference (171 <span class="mono">golang/go</span> <span class="mono">internal/types/testdata</span> suites: 111 err + 60 clean; <span class="mono">first_only</span> mutant = 3.60%). Candidate for multi-file package hardening.</dd></div>
+            </dl>
+          </div>
+
+          <div class="rv">
+            <table class="runs">
+              <thead><tr><th>Task · Spec</th><th class="r">Sol 6.2 med</th><th class="r hide-sm">Astra 6.2 hi</th><th class="r">Opus 5.5 hi</th></tr></thead>
+              <tbody>
+                <tr><td><b>typegate3</b><br><span class="mono" style="font-size:11px;color:var(--ink-3)">Python 3.12 · 137 pyright∩pyrefly</span></td><td class="r num">4.70%<br><span class="mono" style="font-size:10px;color:var(--ink-3)">retro</span></td><td class="r num hide-sm">3.62%<br><span class="mono" style="font-size:10px;color:var(--ink-3)">retro</span></td><td class="r big">30.89%<br><span class="mono" style="font-size:10px;color:var(--ink-3)">live · 67m · 12K</span></td></tr>
+                <tr class="mx"><td><b>tsgate</b><br><span class="mono" style="font-size:11px;color:var(--ink-3)">TS 5.8 · 253 tsc 5.3∩5.8</span></td><td class="r num">23.84%<br><span class="mono" style="font-size:10px;color:var(--ink-3)">retro</span></td><td class="r num hide-sm">18.40%<br><span class="mono" style="font-size:10px;color:var(--ink-3)">retro</span></td><td class="r big">24.37%<br><span class="mono" style="font-size:10px;color:var(--ink-3)">live · 91m · 14.4K</span></td></tr>
+                <tr><td><b>rustgate2</b><br><span class="mono" style="font-size:11px;color:var(--ink-3)">Rust borrowck/NLL · 283 rustc UI</span></td><td class="r big">36.70%<br><span class="mono" style="font-size:10px;color:var(--ink-3)">retro</span></td><td class="r num hide-sm">queued</td><td class="r num">queued</td></tr>
+                <tr><td><b>gogate2</b><br><span class="mono" style="font-size:11px;color:var(--ink-3)">Go 1.23 types · 171 go/types</span></td><td class="r num">42.57%<br><span class="mono" style="font-size:10px;color:var(--ink-3)">retro</span></td><td class="r num hide-sm">queued</td><td class="r num">queued</td></tr>
+              </tbody>
+            </table>
+            <p class="bars-foot">Live rows are fresh isolated generations in Docker through the Devin CLI, graded twice to confirm <span class="mono">diff = 0.000000000</span>. Retroactive rows are explicitly labelled as diagnostics scored from saved earlier-generation solutions—never presented as fresh runs.</p>
+            <div class="callout"><b>Why cheap falsifiers matter.</b> Testing 7 new domains with <span class="mono">Sol 6.2 medium</span> first (~2% quota each, 9–20 min) eliminated PostgreSQL SQL, TC39 JS, CSS Grid, SMT&#8209;LIB2, SQLite and JSON Schema before spending a single high-effort Opus 5.5 run on them.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- DESKLINE 3 -->
   <section id="deskline">
     <div class="sec-head">
-      <div class="sec-no rv"><b>01 / Hold</b>HackerRank Technical Contributor<br>SWE RL Gym (Brownfield)</div>
+      <div class="sec-no rv"><b>02 / Hold</b>HackerRank Technical Contributor<br>SWE RL Gym (Brownfield)</div>
       <div class="rv">
         <h2>Deskline 3: <em>mail-client access</em> on a ten-service helpdesk</h2>
         <p class="sec-sub">A brownfield task: add IMAP and message submission to an existing multi-tenant helpdesk, so support agents
@@ -487,7 +533,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
   <!-- TSCHECK -->
   <section id="tscheck">
     <div class="sec-head">
-      <div class="sec-no rv"><b>02 / Hold</b>Newest · Nov 2026<br>in validation</div>
+      <div class="sec-no rv"><b>03 / Predecessor</b>Nov 2026<br>evolved into tsgate</div>
       <div class="rv">
         <h2>tscheck2: a <em>TypeScript type checker</em> in pure Python</h2>
         <p class="sec-sub">One instruction: implement <span class="mono">check_typescript(source)</span> with Python's standard library only. No Node,
@@ -536,8 +582,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
             <p class="bars-foot">Headline = mean over 42 buckets of Youden's J on line-level F1. All runs are fresh generations in isolated containers through the Devin CLI.
               Every run is fairness-audited, with each lost case classified as model failure, spec gap, oracle quirk or grader bug, and none came back as anything but model failure.
               On v1 (yes/no only), the same models scored 49.6 / 52.9 / 61.2.</p>
-            <div class="callout"><b>Repeatable, not lucky.</b> Carbon's two independent 15K+ line checkers scored 0.01 points apart. Sol 6.2's three runs fall within 1.3 points. Eight runs, none voided.
-              The difficulty comes from the language, not from sampling noise.</div>
+            <div class="callout"><b>Repeatable, not lucky—and pushed further at high effort.</b> Carbon's two independent 15K+ line checkers scored 0.01 points apart, and Sol 6.2's three runs fell within 1.3 points. When later tested at <em>high</em> effort, GPT&#8209;6.2 Astra held at 40.05% while Claude Opus 5.5 climbed to 62.60%—which directly led to the hardened brownfield <a href="#flagships">tsgate</a> suite above (24.37% live on Opus 5.5 high).</div>
           </div>
         </div>
       </div>
@@ -547,7 +592,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
   <!-- GRAVEYARD -->
   <section id="graveyard">
     <div class="sec-head">
-      <div class="sec-no rv"><b>03 / Ledger</b>Every retired task,<br>with cause of death</div>
+      <div class="sec-no rv"><b>04 / Ledger</b>Every retired task,<br>with cause of death</div>
       <div class="rv">
         <h2>The graveyard: <em>what didn't work</em>, and why</h2>
         <p class="sec-sub">Each tile is a task I built and validated (reference 100, starter 0) before a frontier agent solved it in a fresh run.
@@ -572,20 +617,20 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
       <div class="lesson rv"><div class="k">LESSON 02</div><h4>A live oracle on the network is still an oracle.</h4>
         <p>Replacing a legacy app reachable only over HTTP (Vialog) or replaying 3,807 recorded requests (CTFd-Parity) gave 77–95%. Agents crawl the running system and match it.</p></div>
       <div class="lesson rv"><div class="k">LESSON 03</div><h4>Spec size doesn't matter. Coherence does.</h4>
-        <p>The full WHATWG HTML parsing section: 99.7% in 8.5 minutes. XSLT, HTTP caching, Unicode, S3, spreadsheet formulas: 91–100%. If one clean design covers every rule, it's solved.</p></div>
+        <p>WHATWG HTML5 (99.7%), TC39 <span class="mono">test262</span> ES2022 (99.2%), PG16 SQL (98.1%), CSS Grid (86.1%), SMT&#8209;LIB2 vs <span class="mono">cvc5 ∩ z3</span> (86.0%), SQLite (79.0%): all crushed in 9–20 minutes. If one clean design covers the rules, it's solved.</p></div>
       <div class="lesson rv"><div class="k">LESSON 04</div><h4>Real codebases don't slow agents down.</h4>
         <p>24K lines of CTFd, ported to Node or retrofitted for multi-tenancy: 96.7% and 98.0%. The agent treats the old code as a reference manual and adds one central hook.</p></div>
       <div class="lesson rv"><div class="k">LESSON 05</div><h4>Concurrency and faults, stated plainly, are easy.</h4>
         <p>Crash adversaries, lossy sync, per-session views under 18 concurrent clients, redelivery: 100% in 5–12 minutes. "Hard engineering" in our own words isn't hard for the model.</p></div>
       <div class="lesson rv"><div class="k">LESSON 06</div><h4>What holds: deep, interlocking semantics, judged from outside.</h4>
-        <p>A large rule body nobody can summarise, an independent suite judging it, and nothing in the workspace that decides correctness. IMAP inside a live system and TypeScript's type system both qualify.</p></div>
+        <p>A large rule body nobody can summarise, an independent compiler or conformance suite judging it, and nothing in the workspace that decides correctness. Python 3.12, TypeScript 5.8, Rust borrowck/NLL and IMAP inside a live system all qualify.</p></div>
     </div>
   </section>
 
   <!-- METHOD -->
   <section id="method">
     <div class="sec-head">
-      <div class="sec-no rv"><b>04 / Method</b>How I keep<br>numbers honest</div>
+      <div class="sec-no rv"><b>05 / Method</b>How I keep<br>numbers honest</div>
       <div class="rv">
         <h2>Every low score is <em>guilty until proven fair.</em></h2>
         <p class="sec-sub">A task that scores low because of a bad grader teaches a policy the wrong thing. Before I believe any low number I trace each lost
@@ -629,7 +674,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
   <!-- AGENTS -->
   <section id="agents">
     <div class="sec-head">
-      <div class="sec-no rv"><b>05 / Infra</b>Harnesses, sandboxes,<br>agent fleets</div>
+      <div class="sec-no rv"><b>06 / Infra</b>Harnesses, sandboxes,<br>agent fleets</div>
       <div class="rv">
         <h2>I build the <em>harness</em>, not just the task.</h2>
         <p class="sec-sub">The run pipeline behind every number on this page, plus the agent-infrastructure projects I built along the way.</p>
@@ -644,7 +689,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
           <p>One script launches an isolated generation per run with no verifier, reference or earlier runs in reach, then grades it twice to confirm determinism.
             I've driven the same tasks through <b>Codex CLI, Devin CLI, Claude Code, OpenHands and Antigravity CLI</b> on GCP and on my own VMs.
             I also run agents as part of the lab: Gemini 4 Neon builds falsifier tasks and GPT&#8209;6.1 Sol critiques designs. I write the gates, adjudicate their audits and own every number.</p>
-          <div class="meta"><span>Python · Bash · Docker · GCP</span><span>40+ tasks · 5 agent harnesses</span></div>
+          <div class="meta"><span>Python · Bash · Docker · GCP</span><span>50+ tasks · 28 domains · 5 agent harnesses</span></div>
         </div>
         <div class="card rv">
           <h3>Manifest</h3>
@@ -677,7 +722,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
   <!-- ALSO -->
   <section id="also" style="padding-top:80px">
     <div class="sec-head">
-      <div class="sec-no rv"><b>06 / Also</b>Range</div>
+      <div class="sec-no rv"><b>07 / Also</b>Range</div>
       <div class="rv"><h2>Other things I've shipped</h2></div>
     </div>
     <div class="body-grid">
@@ -685,7 +730,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
       <div>
         <div class="also rv">
           <div><h4><a href="https://github.com/Arshgill01/Multimodal-AI-Triage-Assistant">Multimodal AI Triage ↗</a></h4><p>Five-class ESI prediction (90% acc, 100% ESI-1 recall across 1,197 cases) fusing vitals, ClinicalBERT and ResNet-50 with SHAP, ChromaDB RAG and a Rust/Axum server.</p><div class="k">PyTorch · LightGBM · Rust · ★12 / ⑂18</div></div>
-          <div><h4><a href="https://github.com/Arshgill01/cuims-clear">CUIMS Clear ↗</a></h4><p>University portal extension: 290 weekly active users (+285% growth), 5.0★ across 18 ratings, and 100% on-device CAPTCHA recognition with zero external OCR calls.</p><div class="k">WebExtensions · ★3 · <a href="https://chromewebstore.google.com/detail/amlobigbjldbogimakmfndkdaekcdbkf">Chrome Store ↗</a></div></div>
+          <div><h4><a href="https://github.com/Arshgill01/cuims-clear">CUIMS Clear ↗</a></h4><p>University portal extension: 304 active Chrome Web Store users, 5.0★ across 21 store ratings (18 Chrome + 3 Firefox), 262 KiB bundle with zero runtime deps and 100% on-device CAPTCHA recognition.</p><div class="k">WebExtensions · ★3 · <a href="https://chromewebstore.google.com/detail/amlobigbjldbogimakmfndkdaekcdbkf">Chrome Store ↗</a></div></div>
           <div><h4><a href="https://github.com/Arshgill01/ClipboardItem">ClipboardItem ↗</a></h4><p>Keyboard-first macOS clipboard history with on-device Apple Vision OCR, AES-GCM encryption keyed via macOS Keychain and background indexing. Shipped via Homebrew cask.</p><div class="k">Swift · SwiftUI · AppKit · CryptoKit</div></div>
           <div><h4><a href="https://github.com/Arshgill01/GridQ">GridQ ↗</a></h4><p>Offline campus microgrid energy optimizer protecting a clinic load: quantile GBM forecasting plus HiGHS LP/MPC every 15 minutes on an Arduino UNO Q.</p><div class="k">Python · HiGHS LP/MPC · 22 tests · ★3</div></div>
           <div><h4><a href="https://github.com/Arshgill01/whyvec">whyvec ↗</a></h4><p>Causal debugger for Rust compiler decisions. Executes controlled counterfactuals over LLVM alias and trip-count assumptions to prove why an optimization succeeded or failed.</p><div class="k">Rust · LLVM · counterfactuals</div></div>
@@ -713,7 +758,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
     <div class="foot">
       <div>
         <h2>Ready to build <em style="font-style:italic;color:var(--hold)">environments that hold.</em></h2>
-        <p class="sec-sub">The Deskline 3 repository, every trajectory and the full lever ledger are available to reviewers on request.</p>
+        <p class="sec-sub">Independent task repositories, trajectories and the full lever ledger are available to reviewers on request.</p>
       </div>
       <ul>
         <li><span>email</span><a href="mailto:arshgill6120@gmail.com">arshgill6120@gmail.com</a></li>
@@ -723,7 +768,7 @@ footer{margin-top:120px;border-top:1px solid var(--ink);padding:44px 0 60px}
         <li><span>based in</span>Mohali, India</li>
       </ul>
     </div>
-    <p class="fine">Model names, efforts and harnesses are the ones actually used. Scores are from fresh generations unless marked as regrades. Retired-task scores are one GPT&#8209;6.1 Sol medium
+    <p class="fine">Model names, efforts and harnesses are the ones actually used. Scores are from fresh generations unless marked as regrades or retro. Retired-task scores are one GPT&#8209;6.1 or 6.2 Sol medium
       generation each, from my lever ledger (Oct–Nov 2026). Several retired tasks were built by agents under my direction, and every grader was validated (reference 100, controls 0) before a model run counted.</p>
   </div>
 </footer>
@@ -774,10 +819,19 @@ const DEAD = [
   ["Scale envelope","Stated budgets at 100 agents / 6K msgs",null,"↑","score rose","own"],
   ["Inbound mail","Own-doc input reading",null,"6/7","criteria met","own"],
   ["Real messy data","Citations & SEC tables",null,"paper","25-line baseline 97","oracle"],
+  ["schemacompat","JSON Schema 2020-12 subtyping",100,"100","Sol 6.2 · 9 min","spec"],
+  ["jseval","ES2022 JS interpreter vs TC39 test262",99.2,"99.2","Sol 6.2 · 20 min","spec"],
+  ["pggate","PostgreSQL 16 static SQL & type inference",98.1,"98.1","Sol 6.2 · 12 min","spec"],
+  ["tsbrown","Custom brownfield TS subset",96.7,"96.7","Sol 6.2 · 18 min","own"],
+  ["gridgate","W3C CSS Grid Level 1/2 vs WPT + Chromium",86.1,"86.1","Sol 6.2 · 11 min","spec"],
+  ["smtgate","SMT-LIB2 10 QF logics vs cvc5 ∩ z3",86.0,"86.0","Sol 6.2 · 9 min","spec"],
+  ["sqlengine","SQLite 3.40 SQL execution vs SQLLogicTest",79.0,"79.0","Sol 6.2 · 20 min","spec"],
 ];
 const HOLDS = [
+  ["tsgate","TS 5.8 type-system CI web app (253 tsc tests)",24.37,"24.4%","Opus 5.5 high · live · 91m","hold","Astra 18.4 · Sol 6.2 23.8 (retro)"],
+  ["typegate3","Python 3.12 + .pyi CI web app (137 tests)",30.89,"30.9%","Opus 5.5 high · live · 67m","hold","mypy 48.5 · Astra 3.6 (retro)"],
+  ["rustgate2","Rust borrowck, NLL & lifetimes (283 rustc UI)",36.70,"36.7%","Sol 6.2 med · retro","hold","hard lifetimes 0–17%"],
   ["Deskline 3","IMAP + submission on a 10-service helpdesk",56.9,"56.9","Sol 6.1 med · best of 2","hold","Hydrogen 29 · Luna 17 · SWE-2 6"],
-  ["tscheck2","TypeScript type checker vs tsc conformance",39.05,"39.1","Sol 6.1 med · best of 3","hold","Carbon 38.2 · Sol 6.2 44.4"],
 ];
 
 /* ---------- swarm chart ---------- */
@@ -825,15 +879,19 @@ const HOLDS = [
     c.addEventListener('focus',()=>{const b=c.getBoundingClientRect();show({clientX:b.left+b.width/2,clientY:b.top},h)});c.addEventListener('blur',hide);
   });
   // holds
-  const hy=[Y0-64,Y0-120];
+  const holdLayout=[
+    {ly:Y0-130,anchor:'end',dx:-10},
+    {ly:Y0-76,anchor:'end',dx:-10},
+    {ly:Y0-128,anchor:'start',dx:10},
+    {ly:Y0-76,anchor:'start',dx:10},
+  ];
   HOLDS.forEach((h,i)=>{
     const px=x(h[2]),py=Y0+8-11;
-    const ly=hy[i];
+    const {ly,anchor,dx}=holdLayout[i]||{ly:Y0-90,anchor:'start',dx:10};
     el('line',{class:'hl',x1:px,x2:px,y1:py,y2:ly+6});
-    const c=el('circle',{class:'h',cx:px,cy:py,r:11});
-    const anchor=i===0?'start':'end', dx=i===0?10:-10;
+    const c=el('circle',{class:'h',cx:px,cy:py,r:10});
     const t=el('text',{class:'ht',x:px+dx,y:ly,'text-anchor':anchor});t.textContent=h[0]+' · '+h[3];
-    const s=el('text',{class:'hs',x:px+dx,y:ly+17,'text-anchor':anchor});s.textContent=h[6];
+    const s=el('text',{class:'hs',x:px+dx,y:ly+16,'text-anchor':anchor});s.textContent=h[6];
     const html=`<b>${h[0]}</b><br>${h[1]}<br><span class="s">${h[3]}</span> · ${h[4]}`;
     c.addEventListener('mouseenter',e=>show(e,html));c.addEventListener('mousemove',e=>show(e,html));c.addEventListener('mouseleave',hide);
   });
